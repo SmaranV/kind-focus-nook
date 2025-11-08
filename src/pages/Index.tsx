@@ -1,11 +1,75 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { TaskInput } from "@/components/TaskInput";
+import { TaskList } from "@/components/TaskList";
+import { WelcomeMessage } from "@/components/WelcomeMessage";
+import { Sparkles } from "lucide-react";
+
+export interface Task {
+  id: string;
+  title: string;
+  priority: number;
+  completed: boolean;
+  createdAt: Date;
+}
 
 const Index = () => {
+  const [tasks, setTasks] = useState<Task[]>([]);
+
+  const addTask = (title: string) => {
+    const newTask: Task = {
+      id: Math.random().toString(36).substr(2, 9),
+      title,
+      priority: 0, // Will be calculated based on algorithm
+      completed: false,
+      createdAt: new Date(),
+    };
+    setTasks([...tasks, newTask]);
+  };
+
+  const toggleTask = (id: string) => {
+    setTasks(tasks.map(task => 
+      task.id === id ? { ...task, completed: !task.completed } : task
+    ));
+  };
+
+  const deleteTask = (id: string) => {
+    setTasks(tasks.filter(task => task.id !== id));
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30">
+      <div className="container max-w-4xl mx-auto px-4 py-8 md:py-12">
+        {/* Header */}
+        <div className="text-center mb-8 md:mb-12 animate-fade-in">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 mb-4 animate-gentle-bounce">
+            <Sparkles className="w-8 h-8 text-primary" />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3 tracking-tight">
+            Gentle Task Helper
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            A kind companion for when life feels overwhelming
+          </p>
+        </div>
+
+        {/* Welcome Message */}
+        {tasks.length === 0 && <WelcomeMessage />}
+
+        {/* Task Input */}
+        <div className="mb-8 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <TaskInput onAddTask={addTask} />
+        </div>
+
+        {/* Task List */}
+        {tasks.length > 0 && (
+          <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
+            <TaskList 
+              tasks={tasks} 
+              onToggleTask={toggleTask}
+              onDeleteTask={deleteTask}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
