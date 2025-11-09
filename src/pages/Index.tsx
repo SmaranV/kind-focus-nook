@@ -4,8 +4,7 @@ import { TaskList } from "@/components/TaskList";
 import { WelcomeMessage } from "@/components/WelcomeMessage";
 import { AppSidebar, MoodState } from "@/components/AppSidebar";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { Sparkles, Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Sparkles } from "lucide-react";
 
 export interface Task {
   id: string;
@@ -53,11 +52,7 @@ const Index = () => {
         <div className="flex-1 flex flex-col">
           {/* Mobile Menu Toggle */}
           <div className="md:hidden sticky top-0 z-10 bg-background/80 backdrop-blur-sm border-b border-border/50 px-4 py-3">
-            <SidebarTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SidebarTrigger>
+            <SidebarTrigger className="hover:bg-muted/50" />
           </div>
 
           <div className="container max-w-4xl mx-auto px-4 py-8 md:py-12">
