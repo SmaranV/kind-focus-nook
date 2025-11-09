@@ -8,41 +8,41 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 32 50% 97%;
-    --foreground: 260 20% 30%;
+    --background: 120 30% 97%;
+    --foreground: 120 15% 20%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 260 20% 30%;
+    --card: 120 25% 99%;
+    --card-foreground: 120 15% 20%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 260 20% 30%;
+    --popover: 120 25% 99%;
+    --popover-foreground: 120 15% 20%;
 
-    --primary: 260 60% 75%;
-    --primary-foreground: 260 30% 20%;
+    --primary: 120 35% 65%;
+    --primary-foreground: 120 15% 15%;
 
-    --secondary: 20 70% 85%;
-    --secondary-foreground: 20 30% 25%;
+    --secondary: 45 40% 88%;
+    --secondary-foreground: 45 20% 25%;
 
-    --muted: 260 30% 95%;
-    --muted-foreground: 260 15% 50%;
+    --muted: 125 25% 90%;
+    --muted-foreground: 125 15% 40%;
 
-    --accent: 160 50% 80%;
-    --accent-foreground: 160 30% 25%;
+    --accent: 115 45% 75%;
+    --accent-foreground: 115 20% 20%;
 
-    --destructive: 0 60% 80%;
-    --destructive-foreground: 0 30% 30%;
+    --destructive: 10 55% 70%;
+    --destructive-foreground: 10 10% 15%;
 
-    --border: 260 30% 90%;
-    --input: 260 30% 92%;
-    --ring: 260 60% 75%;
+    --border: 120 25% 88%;
+    --input: 120 25% 90%;
+    --ring: 120 35% 65%;
 
     --radius: 1rem;
     
-    --gradient-calm: linear-gradient(135deg, hsl(260 60% 85%) 0%, hsl(20 60% 88%) 100%);
-    --gradient-soft: linear-gradient(180deg, hsl(32 50% 97%) 0%, hsl(260 40% 96%) 100%);
+    --gradient-calm: linear-gradient(135deg, hsl(120 35% 75%) 0%, hsl(45 40% 88%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(120 30% 97%) 0%, hsl(115 45% 90%) 100%);
     
-    --shadow-gentle: 0 4px 20px -4px hsl(260 40% 70% / 0.15);
-    --shadow-soft: 0 2px 10px -2px hsl(260 30% 60% / 0.1);
+    --shadow-gentle: 0 4px 20px -4px hsl(120 35% 65% / 0.15);
+    --shadow-soft: 0 2px 10px -2px hsl(120 30% 80% / 0.2);
     
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -64,36 +64,36 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 260 30% 12%;
-    --foreground: 260 20% 90%;
+    --background: 120 15% 12%;
+    --foreground: 120 20% 92%;
 
-    --card: 260 25% 15%;
-    --card-foreground: 260 20% 90%;
+    --card: 120 20% 15%;
+    --card-foreground: 120 20% 92%;
 
-    --popover: 260 25% 15%;
-    --popover-foreground: 260 20% 90%;
+    --popover: 120 20% 15%;
+    --popover-foreground: 120 20% 92%;
 
-    --primary: 260 50% 65%;
-    --primary-foreground: 260 20% 95%;
+    --primary: 120 40% 60%;
+    --primary-foreground: 120 10% 95%;
 
-    --secondary: 20 50% 50%;
-    --secondary-foreground: 20 20% 95%;
+    --secondary: 45 35% 50%;
+    --secondary-foreground: 45 10% 95%;
 
-    --muted: 260 20% 20%;
-    --muted-foreground: 260 15% 60%;
+    --muted: 125 20% 22%;
+    --muted-foreground: 125 20% 75%;
 
-    --accent: 160 40% 50%;
-    --accent-foreground: 160 20% 95%;
+    --accent: 115 50% 55%;
+    --accent-foreground: 115 10% 95%;
 
-    --destructive: 0 50% 50%;
-    --destructive-foreground: 0 20% 95%;
+    --destructive: 10 60% 55%;
+    --destructive-foreground: 10 10% 95%;
 
-    --border: 260 20% 22%;
-    --input: 260 20% 22%;
-    --ring: 260 50% 65%;
+    --border: 120 20% 22%;
+    --input: 120 20% 22%;
+    --ring: 120 40% 60%;
     
-    --gradient-calm: linear-gradient(135deg, hsl(260 50% 20%) 0%, hsl(20 40% 25%) 100%);
-    --gradient-soft: linear-gradient(180deg, hsl(260 30% 12%) 0%, hsl(260 35% 18%) 100%);
+    --gradient-calm: linear-gradient(135deg, hsl(120 40% 35%) 0%, hsl(45 35% 30%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(120 15% 12%) 0%, hsl(115 50% 20%) 100%);
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
