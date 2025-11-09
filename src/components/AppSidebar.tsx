@@ -11,10 +11,9 @@ import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 
 export interface MoodState {
-  energy: number;
-  focus: number;
-  stress: number;
-  motivation: number;
+  energy: number;   // 1-5
+  mood: number;     // -2 to +2
+  stress: number;   // -2 to +2
 }
 
 interface AppSidebarProps {
@@ -32,29 +31,34 @@ export function AppSidebar({ mood, onMoodChange }: AppSidebarProps) {
       key: "energy" as keyof MoodState,
       label: "Energy Level",
       icon: Zap,
-      description: "How energized do you feel?",
-      color: "text-amber-500"
+      description: "How energized do you feel? (1-5)",
+      color: "text-amber-500",
+      min: 1,
+      max: 5,
+      step: 1,
+      format: (val: number) => `${val}/5`
     },
     {
-      key: "focus" as keyof MoodState,
-      label: "Focus",
-      icon: Brain,
-      description: "How well can you concentrate?",
-      color: "text-purple-500"
+      key: "mood" as keyof MoodState,
+      label: "Mood",
+      icon: Smile,
+      description: "How's your emotional state?",
+      color: "text-pink-500",
+      min: -2,
+      max: 2,
+      step: 1,
+      format: (val: number) => val > 0 ? `+${val}` : `${val}`
     },
     {
       key: "stress" as keyof MoodState,
       label: "Stress Level",
       icon: Heart,
       description: "How stressed are you feeling?",
-      color: "text-rose-500"
-    },
-    {
-      key: "motivation" as keyof MoodState,
-      label: "Motivation",
-      icon: Smile,
-      description: "How motivated do you feel?",
-      color: "text-emerald-500"
+      color: "text-rose-500",
+      min: -2,
+      max: 2,
+      step: 1,
+      format: (val: number) => val > 0 ? `+${val}` : `${val}`
     }
   ];
 
@@ -78,7 +82,7 @@ export function AppSidebar({ mood, onMoodChange }: AppSidebarProps) {
             Current Mood
           </SidebarGroupLabel>
           <SidebarGroupContent className="px-4 space-y-6">
-            {moodSettings.map(({ key, label, icon: Icon, description, color }) => (
+            {moodSettings.map(({ key, label, icon: Icon, description, color, min, max, step, format }) => (
               <div key={key} className="space-y-2 animate-fade-in">
                 <div className="flex items-center gap-2">
                   <Icon className={`w-4 h-4 ${color}`} />
@@ -88,20 +92,18 @@ export function AppSidebar({ mood, onMoodChange }: AppSidebarProps) {
                 </div>
                 <p className="text-xs text-muted-foreground">{description}</p>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs text-muted-foreground w-8">Low</span>
                   <Slider
                     id={key}
-                    min={0}
-                    max={100}
-                    step={1}
+                    min={min}
+                    max={max}
+                    step={step}
                     value={[mood[key]]}
                     onValueChange={([value]) => updateMood(key, value)}
                     className="flex-1"
                   />
-                  <span className="text-xs text-muted-foreground w-8">High</span>
-                </div>
-                <div className="text-right">
-                  <span className="text-xs font-medium text-primary">{mood[key]}%</span>
+                  <span className="text-xs font-medium text-primary min-w-[2.5rem] text-right">
+                    {format(mood[key])}
+                  </span>
                 </div>
               </div>
             ))}

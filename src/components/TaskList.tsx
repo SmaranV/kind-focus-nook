@@ -1,15 +1,18 @@
 import { Card } from "@/components/ui/card";
 import { TaskItem } from "@/components/TaskItem";
-import { Task } from "@/pages/Index";
+import { TaskData } from "@/lib/taskAlgorithm";
 import { CheckCircle2 } from "lucide-react";
 
 interface TaskListProps {
-  tasks: Task[];
+  tasks: TaskData[];
   onToggleTask: (id: string) => void;
   onDeleteTask: (id: string) => void;
+  onSnoozeTask: (id: string) => void;
+  onStartTask: (id: string) => void;
+  onModifyWeights: (taskId: string, updates: Partial<TaskData>) => void;
 }
 
-export const TaskList = ({ tasks, onToggleTask, onDeleteTask }: TaskListProps) => {
+export const TaskList = ({ tasks, onToggleTask, onDeleteTask, onSnoozeTask, onStartTask, onModifyWeights }: TaskListProps) => {
   const activeTasks = tasks.filter(task => !task.completed);
   const completedTasks = tasks.filter(task => task.completed);
 
@@ -37,6 +40,9 @@ export const TaskList = ({ tasks, onToggleTask, onDeleteTask }: TaskListProps) =
                   task={task}
                   onToggle={() => onToggleTask(task.id)}
                   onDelete={() => onDeleteTask(task.id)}
+                  onSnooze={() => onSnoozeTask(task.id)}
+                  onStart={() => onStartTask(task.id)}
+                  onModifyWeights={onModifyWeights}
                 />
               </div>
             ))}
@@ -62,12 +68,15 @@ export const TaskList = ({ tasks, onToggleTask, onDeleteTask }: TaskListProps) =
             </p>
             <div className="space-y-2">
               {completedTasks.map((task) => (
-                <TaskItem
-                  key={task.id}
-                  task={task}
-                  onToggle={() => onToggleTask(task.id)}
-                  onDelete={() => onDeleteTask(task.id)}
-                />
+              <TaskItem
+                key={task.id}
+                task={task}
+                onToggle={() => onToggleTask(task.id)}
+                onDelete={() => onDeleteTask(task.id)}
+                onSnooze={() => onSnoozeTask(task.id)}
+                onStart={() => onStartTask(task.id)}
+                onModifyWeights={onModifyWeights}
+              />
               ))}
             </div>
           </Card>
